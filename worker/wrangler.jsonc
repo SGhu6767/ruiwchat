@@ -1,9 +1,18 @@
 {
+  "$schema": "node_modules/wrangler/config-schema.json",
   "name": "ruiwchat-ws",
   "main": "src/index.js",
   "compatibility_date": "2025-09-01",
+  "assets": {
+    "directory": "../public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/ws", "/health"]
+  },
   "durable_objects": {
     "bindings": [{ "name": "ROOM", "class_name": "Room" }]
   },
-  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Room"] }]
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Room"] }],
+  "observability": {
+    "enabled": true
+  }
 }
